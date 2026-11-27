@@ -1,0 +1,462 @@
+# JAVA DATA TYPES
+
+## 1. INTRODUCTION TO DATA TYPES
+
+- A data type defines the type of value that a variable can store.
+- It determines:
+  1. What kind of values can be stored.
+  2. The range of values (for numeric types).
+  3. The operations that can be performed.
+  4. The memory representation of the value.
+
+- Java is a statically typed programming language.
+  - Every variable must have a declared type.
+  - The compiler checks type compatibility during compilation.
+
+### CLASSIFICATION OF DATA TYPES
+
+Java data types are broadly classified into:
+
+1. Primitive Data Types
+2. Non-Primitive / Reference Data Types
+
+### 1. PRIMITIVE DATA TYPES
+------------------------------
+
+Primitive data types are predefined types that store simple values directly.
+
+Java provides 8 primitive data types:
+
+	A. Integer Numeric Types
+	   - byte
+	   - short
+	   - int
+	   - long
+
+	B. Floating-Point Numeric Types
+	   - float
+	   - double
+
+	C. Character Type
+	   - char
+
+	D. Boolean Type
+	   - boolean
+
+### 2. NON-PRIMITIVE / REFERENCE DATA TYPES
+----------------------------------------------
+
+Reference types store references to objects or arrays rather than primitive values.
+
+They include:
+
+A. Wrapper Classes
+
+	Wrapper classes provide object representations of primitive types.
+
+	   byte    -> Byte
+	   short   -> Short
+	   int     -> Integer
+	   long    -> Long
+	   float   -> Float
+	   double  -> Double
+	   char    -> Character
+	   boolean -> Boolean
+
+B. Predefined Classes
+
+	Examples:
+	   - String
+	   - System
+	   - Scanner
+	   - ArrayList
+	   - ResultSet
+
+C. User-Defined Classes
+
+	- Classes created by programmers are user-defined classes.
+	- Objects can be created from these classes.
+
+D. Arrays and Interfaces
+
+	- Arrays are reference types.
+	- Interfaces define contracts that implementing classes follow.
+
+NOTE:
+- Primitive variables store primitive values.
+- Reference variables store references to objects or arrays.
+- Wrapper classes are useful when object-based representations of primitive values are required.
+
+--------------------------------------------------
+
+## 2. TYPE CASTING IN JAVA
+
+- Type casting is the process of converting a value from one data type to another compatible data type.
+
+There are two main types:
+
+### 1. WIDENING TYPE CASTING (IMPLICIT)
+
+	- Converting from a type with a smaller representable range to a type with a larger representable range.
+	- Java performs it automatically.
+	- Explicit casting is not required.
+	- It generally preserves the value, but not always the precision.
+
+Common widening conversions:
+
+	byte -> short -> int -> long -> float -> double
+
+	short -> int -> long -> float -> double
+
+	char -> int -> long -> float -> double
+
+	int -> long -> float -> double
+
+	float -> double
+
+NOTE:
+- Widening does not always guarantee exact precision.
+- Example: long to float can lose integer precision.
+
+Example:
+
+int a = 100;
+long b = a;
+
+System.out.println(b); // 100
+
+### 2. NARROWING TYPE CASTING (EXPLICIT)
+
+	- Converting a value into another type that cannot represent every possible value of the source type.
+	- Explicit casting is generally required.
+	- It can result in loss of information.
+	- An incompatible assignment without an allowed conversion causes a compile-time error.
+
+	Syntax:
+
+		destinationType variable = (destinationType) value;
+
+Example:
+
+int a = 130;
+byte b = (byte) a;
+
+System.out.println(b); // -126
+
+NOTE:
+- Narrowing does not always lose information.
+- If the value fits in the destination type, the value can be preserved.
+- If it does not fit, the result depends on the conversion rules.
+
+--------------------------------------------------
+
+## 3. PRIMITIVE DATA TYPES
+
+- Primitive data types are the eight fundamental types provided by Java.
+- They are divided into numeric and non-numeric types.
+
+### A. NUMERIC DATA TYPES
+
+Numeric data types are classified into:
+
+1. Integer types
+2. Floating-point types
+
+### INTEGER DATA TYPES
+
+Integer types store whole numbers without fractional parts.
+
+1. BYTE
+
+   Size  : 1 byte (8 bits)
+   Range : -2^7 to (2^7 - 1)
+         : -128 to 127
+
+2. SHORT
+
+   Size  : 2 bytes (16 bits)
+   Range : -2^15 to (2^15 - 1)
+         : -32,768 to 32,767
+
+3. INT
+
+   Size  : 4 bytes (32 bits)
+   Range : -2^31 to (2^31 - 1)
+         : -2,147,483,648 to 2,147,483,647
+
+4. LONG
+
+   Size  : 8 bytes (64 bits)
+   Range : -2^63 to (2^63 - 1)
+
+### WHY DOES BYTE HAVE THE RANGE -128 TO 127?
+
+- A byte contains 8 bits.
+- Each bit can represent either 0 or 1.
+- Total possible combinations:
+
+  2^8 = 256 combinations.
+
+- Java uses signed two's complement representation for byte.
+
+  Range formula:
+
+  Minimum = -2^(n-1)
+  Maximum =  2^(n-1) - 1
+
+  For byte, n = 8.
+
+  Minimum = -2^7 = -128
+  Maximum =  2^7 - 1 = 127
+
+Therefore:
+
+  -128 to 127
+
+### WHY ISN'T THE RANGE -127 TO 128?
+
+- Because Java uses two's complement representation.
+- One bit pattern represents zero.
+- There is one more negative value than positive value.
+
+### BYTE REPRESENTATION
+
+Positive 127:
+
+  01111111
+
+Negative 128:
+
+  10000000
+
+Zero:
+
+  00000000
+
+NOTE:
+- MSB (Most Significant Bit) acts as the sign bit in signed two's complement representation.
+- MSB = 0 indicates a non-negative value.
+- MSB = 1 indicates a negative value.
+
+### INTEGER LITERAL DEFAULT TYPE
+
+- Integer literals are treated as int by default if they fit in the int range.
+- To represent an integer literal outside the int range, use L or l.
+
+Example:
+
+int a = 100;
+long b = 100000L;
+long c = 88878888888L;
+
+NOTE:
+- Uppercase L is preferred because lowercase l can look like the digit 1.
+
+### BIGINTEGER AND BIGDECIMAL
+
+- When the required numeric range or precision exceeds what primitive numeric types provide, Java offers classes in java.math.
+
+1. BigInteger:
+   - Used for arbitrarily large integer calculations.
+   - Example: factorial of very large numbers.
+
+2. BigDecimal:
+   - Used for precise decimal calculations.
+   - Useful in financial and monetary applications.
+
+--------------------------------------------------
+
+## 4. DEFAULT VALUES OF NUMERIC DATA TYPES
+
+When numeric instance variables or static variables are declared without explicit initialization, Java assigns default values.
+
+byte   -> 0
+short  -> 0
+int    -> 0
+long   -> 0L
+float  -> 0.0f
+double -> 0.0d
+
+char    -> '\u0000'
+boolean -> false
+Reference types -> null
+
+IMPORTANT:
+- Local variables do not receive automatic default values.
+- They must be initialized before use.
+
+--------------------------------------------------
+
+## 5. FLOATING-POINT DATA TYPES
+
+Floating-point types store numbers with fractional parts.
+
+1. FLOAT
+
+   Size      : 4 bytes (32 bits)
+   Precision : Approximately 6-7 significant decimal digits.
+
+2. DOUBLE
+
+   Size      : 8 bytes (64 bits)
+   Precision : Approximately 15-16 significant decimal digits.
+
+### DEFAULT FLOATING-POINT LITERAL
+
+- Decimal literals are treated as double by default.
+- To assign a decimal literal to float, use f or F.
+
+Example:
+
+double a = 10.5;
+float b = 10.5f;
+
+### WHY IS DOUBLE PREFERRED OVER FLOAT?
+
+- Double provides greater precision.
+- It provides a larger range of magnitudes.
+- It is generally preferred for normal floating-point calculations.
+
+NOTE:
+- float and double follow IEEE 754 floating-point representation.
+- They cannot represent every decimal fraction exactly.
+- Use BigDecimal when exact decimal arithmetic is required.
+
+--------------------------------------------------
+
+## 6. TYPE PROMOTION
+
+- Type promotion is the automatic conversion of smaller numeric types into larger types during certain operations.
+
+IMPORTANT RULE:
+
+- byte, short and char are promoted to int during arithmetic operations.
+
+Example:
+
+byte a = 10;
+byte b = 20;
+
+// byte + byte produces int
+
+int result = a + b;
+
+System.out.println(result); // 30
+
+The following causes a compilation error:
+
+byte result = a + b;
+
+WHY?
+
+1. Both operands are promoted to int.
+2. Addition takes place using int.
+3. The result is int.
+4. Java does not automatically narrow int to byte.
+
+Correct:
+
+byte result = (byte) (a + b);
+
+### ARITHMETIC PROMOTION RULES
+
+byte + byte   -> int
+short + short -> int
+char + char   -> int
+byte + short  -> int
+int + long    -> long
+int + float   -> float
+long + float  -> float
+long + double -> double
+float + double -> double
+
+NOTE:
+- Arithmetic promotion also applies to subtraction, multiplication and division.
+- Integer division discards the fractional part.
+
+--------------------------------------------------
+
+## 7. INTEGER OVERFLOW
+
+- Integer overflow occurs when an arithmetic result exceeds the maximum or minimum value representable by the data type.
+
+Example:
+
+int a = 2147483647;
+
+System.out.println(a + 1);
+
+Output:
+
+-2147483648
+
+WHY?
+
+- An int has only 32 bits.
+- Integer arithmetic wraps around when the result exceeds its representable range.
+- Java does not automatically throw an exception for ordinary integer overflow.
+
+--------------------------------------------------
+
+## 8. NARROWING AND TWO'S COMPLEMENT WRAPAROUND
+
+When converting an integer to a smaller integer type:
+
+- The low-order bits are retained.
+- The resulting bit pattern is interpreted according to the destination type.
+
+For conversion to byte:
+
+  2^8 = 256
+
+  Remainder = ((N % 256) + 256) % 256
+
+  If remainder >= 128:
+
+      Result = remainder - 256
+
+  Otherwise:
+
+      Result = remainder
+
+Examples:
+
+(byte) 128  -> -128
+(byte) 129  -> -127
+(byte) 130  -> -126
+(byte) 255  -> -1
+(byte) 256  -> 0
+(byte) 257  -> 1
+(byte) 300  -> 44
+(byte) 500  -> -12
+
+For negative values:
+
+(byte) -129 -> 127
+(byte) -130 -> 126
+(byte) -300 -> -44
+
+NOTE:
+- This wraparound rule applies to integer-to-integer narrowing.
+- Floating-point to integer casting follows different rules.
+
+--------------------------------------------------
+
+## 9. IMPORTANT INTERVIEW POINTS
+
+1. Java has 8 primitive data types.
+2. Six of them are numeric types.
+3. Integer literals default to int.
+4. Floating-point literals default to double.
+5. byte, short and char are promoted to int in arithmetic.
+6. Widening is generally automatic.
+7. Narrowing generally requires explicit casting.
+8. Widening can also lose precision.
+9. Integer overflow does not automatically throw an exception.
+10. Floating-point to integer conversion truncates toward zero.
+11. Compound assignment performs an implicit conversion back to the target type.
+12. float and double support Infinity and NaN.
+13. BigInteger supports arbitrarily large integer values.
+14. BigDecimal supports precise decimal arithmetic.
+15. Local variables must be initialized before use.
+

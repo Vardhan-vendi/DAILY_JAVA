@@ -1,0 +1,564 @@
+# WHAT IS JAVA?
+
+- Java is a high-level, general-purpose, class-based, object-oriented programming language.
+- Java was initially developed for embedded electronic systems, but later evolved into a general-purpose programming language.
+- Java was introduced by James Gosling and his team at Sun Microsystems in 1995.
+- Initially, Java was named "Oak" and later renamed to "Java".
+- Java is designed based on the principle:
+  
+  **WORA – Write Once, Run Anywhere.**
+
+- Java is used to build different types of applications:
+    - Web applications
+    - Standalone applications
+    - Enterprise applications
+    - Gaming applications
+    - Backend applications
+    - Mobile applications
+    - Distributed applications
+
+--------------------------------------------------
+# FEATURES OF JAVA
+--------------------------------------------------
+
+## 1. Java is Simple
+
+Java is considered simpler than languages like C++ because:
+
+- It has relatively simple and readable syntax.
+- It does not support explicit pointer manipulation.
+- It uses references to access objects instead of exposing memory addresses.
+- It provides Automatic Garbage Collection (AGC).
+    - No need to manually deallocate object memory.
+    - Garbage Collector automatically identifies and reclaims eligible objects.
+
+## 2. Java is High-Level
+
+- Java is a high-level programming language because its syntax is human-readable and abstracts low-level hardware operations.
+- Programmers do not need to manage hardware instructions directly.
+- JVM handles the execution of Java bytecode.
+
+## 3. Java is Object-Oriented
+
+- Java follows the Object-Oriented Programming (OOP) approach.
+- In real-world applications, we work with different types of entities and their associated data and behaviours.
+- Objects help us represent real-world entities by grouping related data and methods together.
+
+Example:
+
+Student Management System:
+
+    Student:
+        - studentName
+        - age
+        - location
+        - displayDetails()
+
+    Teacher:
+        - teacherName
+        - age
+        - subject
+        - qualification
+        - displayDetails()
+
+- Java supports the four pillars of OOP:
+
+    1. Encapsulation
+        - Wrapping data and methods into a single unit.
+        - Protecting data using access modifiers.
+
+    2. Abstraction
+        - Hiding implementation details.
+        - Exposing only essential functionality.
+
+    3. Inheritance
+        - Acquiring properties and behaviours from another class.
+        - Promotes code reusability.
+
+    4. Polymorphism
+        - One name or interface can represent multiple behaviours.
+        - Achieved through method overloading and method overriding.
+
+NOTE:
+Java is not a purely object-oriented language because it supports primitive data types such as int, char, boolean, etc.
+
+## 4. Java is Platform Independent
+
+- Java follows WORA (Write Once, Run Anywhere).
+- Java achieves platform independence through BYTECODE and JVM.
+
+Execution:
+
+    Demo.java
+        |
+        | javac (Java Compiler)
+        v
+    Demo.class (Bytecode)
+        |
+        | JVM
+        v
+    Machine Code Execution
+
+- Java source code is compiled into platform-independent bytecode.
+- The same bytecode can execute on different operating systems using compatible JVM implementations.
+
+IMPORTANT:
+- Java is platform-independent.
+- JVM is platform-dependent because different operating systems require different JVM implementations.
+
+## 5. Java is Portable
+
+- Java supports portability because of its standardized bytecode and consistent language specifications.
+- Primitive data types have fixed sizes across platforms.
+
+Example:
+    int a = 10;
+
+- The int data type is always 32 bits, irrespective of the operating system.
+
+NOTE:
+Platform independence means Java bytecode can execute on different platforms.
+Portability means Java programs can be moved between compatible environments with minimal or no changes.
+
+## 6. Java is Secure
+
+Java provides several security mechanisms:
+
+- Bytecode verification:
+    - Checks bytecode for structural and type-safety violations before execution.
+
+- Class Loader Mechanism:
+    - Controls how classes are loaded into JVM.
+    - Provides namespace separation and supports runtime class loading.
+
+- Runtime access checks:
+    - Enforces access restrictions and other runtime checks.
+
+- Security APIs:
+    - Provides cryptographic APIs and security-related libraries.
+
+NOTE:
+Java also provides memory safety features, but Java is not completely immune to security vulnerabilities.
+
+IMPORTANT:
+Garbage Collection and Exception Handling primarily support memory management and reliability. They are not direct security mechanisms.
+
+## 7. Java is Multithreaded
+
+- Java supports multithreading.
+- Multithreading means executing multiple threads concurrently within a single process.
+- Threads share process resources but have their own execution stacks.
+
+Java supports multithreading through:
+    - Thread class
+    - Runnable interface
+    - Executor Framework
+    - Concurrency API
+
+Benefits:
+    - Better CPU utilization.
+    - Improved application responsiveness.
+    - Concurrent task execution.
+
+## 8. Java Supports Exception Handling
+
+- Exception handling is used to handle runtime abnormal conditions so that an application can respond appropriately.
+- Java provides mechanisms to handle exceptions without abruptly terminating the entire application.
+
+Keywords:
+    - try
+    - catch
+    - finally
+    - throw
+    - throws
+
+Types:
+    1. Checked Exceptions
+    2. Unchecked Exceptions
+
+## 9. Java is High Performance
+
+Java provides high performance through:
+
+- JIT (Just-In-Time) Compiler:
+    - Converts frequently executed bytecode into native machine code.
+    - Reduces the overhead of repeatedly interpreting the same code.
+
+- HotSpot JVM:
+    - Uses runtime profiling and adaptive optimizations.
+
+- Runtime optimizations:
+    - Optimizes frequently executed code based on runtime behaviour.
+
+- Garbage Collection:
+    - Automates memory reclamation and reduces manual memory management overhead.
+
+NOTE:
+Java is not always faster than native languages like C or C++. Performance depends on the application, JVM, workload and runtime optimizations.
+
+## 10. Java Supports Dynamic Class Loading
+
+- Java supports loading classes into JVM at runtime whenever they are required.
+- Classes need not all be loaded before the program starts.
+- Class loaders are responsible for loading classes dynamically.
+
+Example:
+    Class.forName("com.mysql.cj.jdbc.Driver");
+
+- This is commonly associated with JDBC driver loading.
+
+## 11. Java is Architecture Neutral
+
+- Java bytecode is not specific to any particular processor architecture.
+- The JVM translates or executes bytecode according to the target platform.
+
+Example:
+    The same bytecode can execute on Intel and ARM-based systems using compatible JVM implementations.
+
+--------------------------------------------------
+# EXECUTION OF A JAVA PROGRAM
+--------------------------------------------------
+
+Java program execution involves TWO MAJOR PHASES:
+
+## 1. COMPILATION PHASE
+
+    Source Code (.java)
+            |
+            | javac
+            v
+    Bytecode (.class)
+
+- The Java compiler (javac) converts source code into bytecode.
+- It checks:
+    - Syntax errors.
+    - Type errors.
+    - Undefined variables.
+    - Invalid method calls.
+    - Checked exception handling requirements.
+
+IMPORTANT:
+- Checked exceptions are checked by the compiler.
+- Not every logical error or runtime error is detected during compilation.
+- Compilation does not guarantee that a program will execute successfully.
+
+## 2. EXECUTION PHASE
+
+    Bytecode (.class)
+            |
+            | JVM
+            v
+    Interpreter / JIT Compiler
+            |
+            v
+    Native Machine Code
+            |
+            v
+    Processor Executes Instructions
+
+- JVM loads the required classes.
+- Verifies and links the classes.
+- Performs class initialization when required.
+- Executes bytecode using the interpreter.
+- Frequently executed code may be compiled into native machine code using JIT.
+
+IMPORTANT:
+- Interpreter executes bytecode instructions.
+- JIT compiles selected bytecode into native machine code.
+- Native machine code is executed by the processor.
+
+NOTE:
+Java execution is not simply:
+Bytecode -> Interpreter -> Native Code.
+
+JVM uses both interpretation and JIT compilation.
+
+--------------------------------------------------
+# JDK VS JRE VS JVM
+--------------------------------------------------
+
+## 1. JDK – JAVA DEVELOPMENT KIT
+
+- JDK stands for Java Development Kit.
+- It provides the tools and runtime components required to develop, compile, debug and execute Java applications.
+
+Traditional conceptual relationship:
+
+    JDK = Development Tools + JRE
+
+Development Tools:
+
+    1. javac
+        - Java compiler.
+        - Converts .java into .class.
+
+    2. java
+        - Java application launcher.
+        - Starts Java applications.
+
+    3. jdb
+        - Java debugger.
+        - Used to debug Java applications.
+
+    4. jshell
+        - Java interactive command-line tool.
+        - Used to execute Java statements interactively.
+
+    5. jar
+        - Creates and manages JAR files.
+
+    6. javadoc
+        - Generates documentation from Java source code.
+
+Purpose:
+Developing, compiling, debugging and executing Java applications.
+
+## 2. JRE – JAVA RUNTIME ENVIRONMENT
+
+- JRE stands for Java Runtime Environment.
+- Traditionally, it provides the runtime environment required to execute Java applications.
+
+    JRE = JVM + Runtime Libraries + Supporting Components
+
+Components:
+    - JVM
+    - Java standard libraries
+    - Other supporting runtime components
+
+Purpose:
+Executing Java applications.
+
+NOTE:
+JRE traditionally does not contain development tools such as javac.
+
+Modern Java:
+- From Java 11 onward, Oracle stopped providing a separate traditional JRE download as its standard distribution model.
+- Modern JDK distributions provide runtime capabilities.
+- Custom runtime images can be created using jlink.
+
+## 3. JVM – JAVA VIRTUAL MACHINE
+
+- JVM stands for Java Virtual Machine.
+- It is an abstract machine that provides the runtime environment for executing Java bytecode.
+- It loads, verifies and executes .class files.
+- It also manages memory and performs garbage collection.
+
+JVM ARCHITECTURE:
+
+    JVM
+      |
+      |-- 1. CLASS LOADER SUBSYSTEM
+      |
+      |-- 2. RUNTIME DATA AREAS
+      |
+      |-- 3. EXECUTION ENGINE
+      |
+      |-- 4. JNI (JAVA NATIVE INTERFACE)
+      |
+      |-- 5. NATIVE METHOD LIBRARIES
+
+1. CLASS LOADER SUBSYSTEM
+    - Loads class files into JVM.
+    - Performs loading, linking and initialization.
+
+2. RUNTIME DATA AREAS
+    - Heap
+    - Java Stack
+    - Method Area
+    - PC Register
+    - Native Method Stack
+
+3. EXECUTION ENGINE
+    - Interpreter
+    - JIT Compiler
+    - Garbage Collector
+
+4. JNI
+    - Allows Java code to interact with native code written in languages like C and C++.
+
+5. NATIVE METHOD LIBRARIES
+    - Libraries containing native implementations required by native methods.
+
+--------------------------------------------------
+# JDK VS JRE VS JVM – DIFFERENCE
+--------------------------------------------------
+
+JDK:
+    - Used for development and execution.
+    - Provides development tools and runtime capabilities.
+
+JRE:
+    - Traditionally used for executing Java applications.
+    - Provides JVM and runtime libraries.
+
+JVM:
+    - Responsible for loading and executing bytecode.
+    - Handles runtime memory management and execution.
+
+IMPORTANT RELATIONSHIP:
+
+    JDK
+      |
+      v
+    JRE
+      |
+      v
+    JVM
+
+This is the traditional conceptual relationship. Modern Java distributions may package runtime components differently.
+
+--------------------------------------------------
+# MAIN METHOD – INTRODUCTION
+--------------------------------------------------
+
+Standard main method syntax:
+
+    public static void main(String[] args) {
+
+    }
+
+BREAKDOWN:
+
+1. public
+    - Access modifier.
+    - Allows the Java launcher to access the method.
+
+2. static
+    - Indicates that the method belongs to the class.
+    - The launcher can invoke it without creating an object.
+
+3. void
+    - Indicates that the method does not return a value.
+
+4. main
+    - Name of the conventional Java application entry-point method.
+    - It is not a Java keyword.
+
+5. String[] args
+    - Array of String references.
+    - Stores command-line arguments passed during program execution.
+
+VALID DECLARATION VARIATIONS:
+
+    public static void main(String[] args)
+
+    public static void main(String args[])
+
+    static public void main(String[] args)
+
+    public static void main(String... args)
+
+NOTE:
+- main() can be overloaded.
+- The launcher selects the recognized entry-point signature.
+- A method named main with an incorrect signature may compile but will not work as the conventional entry point.
+- Modern Java 25 supports additional instance main methods and compact source files.
+
+--------------------------------------------------
+# IMPORTANT INTERVIEW QUESTIONS
+--------------------------------------------------
+
+1. What is Java?
+    Java is a high-level, general-purpose, class-based, object-oriented programming language.
+
+2. Who developed Java?
+    James Gosling and his team at Sun Microsystems.
+
+3. What was the original name of Java?
+    Oak.
+
+4. In which year was Java introduced?
+    1995.
+
+5. Why was Java initially developed?
+    It was initially developed for embedded electronic systems and consumer devices.
+
+6. Why is Java platform-independent?
+    Because Java source code is compiled into platform-independent bytecode that can execute on compatible JVM implementations.
+
+7. Is JVM platform-independent?
+    No. JVM implementations are platform-dependent.
+
+8. Is Java purely object-oriented?
+    No. Java supports primitive data types that are not objects.
+
+9. Is Java compiled or interpreted?
+    Both. javac compiles source code into bytecode, and JVM uses interpretation and JIT compilation during execution.
+
+10. What is bytecode?
+    Bytecode is an intermediate instruction set generated by the Java compiler and executed by JVM implementations.
+
+11. Is bytecode machine code?
+    No. Bytecode is an intermediate representation for JVM, whereas machine code is processor-specific.
+
+12. What is the difference between compiler and interpreter?
+    Compiler translates source code into another representation. Interpreter executes instructions during runtime.
+
+13. What is JIT?
+    Just-In-Time compiler. It compiles frequently executed bytecode into native machine code during runtime.
+
+14. Why does Java use JIT?
+    To improve execution performance by reducing repeated interpretation overhead.
+
+15. What is WORA?
+    Write Once, Run Anywhere.
+
+16. Is Java dynamically typed?
+    No. Java is statically typed.
+
+17. Does Java support pointers?
+    Java supports object references but does not expose explicit pointer arithmetic.
+
+18. What is Automatic Garbage Collection?
+    Automatic reclamation of memory occupied by objects that are no longer reachable.
+
+19. Does garbage collection prevent memory leaks?
+    No. Unnecessary references can keep objects reachable and cause memory leaks.
+
+20. Can we compile Java without executing it?
+    Yes. javac can compile Java source code without running the application.
+
+21. Can we execute a class file without JDK?
+    Yes. A compatible Java runtime is sufficient.
+
+22. Can we run Java without installing a traditional JRE separately?
+    Yes. A JDK installation provides runtime capabilities.
+
+23. Does JDK contain JVM?
+    Yes. A JDK provides the runtime components, including a JVM implementation.
+
+24. What is the difference between JDK and JRE?
+    JDK provides development tools and runtime capabilities, whereas traditional JRE provides runtime components.
+
+25. What are the main components of JVM?
+    Class Loader Subsystem, Runtime Data Areas, Execution Engine, JNI and Native Method Libraries.
+
+26. Does JVM execute every bytecode instruction using JIT?
+    No. JVM can interpret bytecode and selectively JIT-compile frequently executed code.
+
+27. What happens if we delete a .java file after compilation?
+    The compiled .class file can still execute if the required runtime dependencies are available.
+
+28. Can the same .class file execute on Windows and Linux?
+    Yes, provided compatible JVMs are available and the program does not depend on platform-specific resources.
+
+29. Is Java always faster than C or C++?
+    No. Performance depends on the application and execution environment.
+
+30. Is exception handling a feature of Java?
+    Yes. Java provides structured exception handling through try, catch, finally, throw and throws.
+
+31. Is garbage collection part of JVM?
+    Yes. Garbage collection is managed by the JVM implementation.
+
+32. What is the difference between architecture neutral and platform independent?
+    Architecture neutral means bytecode is not tied to a specific processor architecture. Platform independent means compatible JVMs can execute the same bytecode across different platforms.
+
+33. What is dynamic class loading?
+    Loading classes into the JVM at runtime when they are required.
+
+34. What is HotSpot JVM?
+    It is a widely used JVM implementation that employs runtime profiling, interpretation and JIT compilation for optimization.
+
+35. Can Java programs run without recompilation on another operating system?
+    Yes, if compatible JVMs and required dependencies are available.

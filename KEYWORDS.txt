@@ -1,0 +1,34 @@
+KEYWORDS:
+	- keywords are the some special words which are having some specific meaning purpose.
+	- keywords are case-sensitive.
+	- in java ,all keywords are small case letters only.
+	- in java there are 53 + keywords.
+	some of them as follows :
+	-----------------------------------
+	
+	1. primitive datatypes - 8
+		byte short int long float double char boolean
+		
+	2. application level and oops level
+		- top level
+			package import
+		- class level 
+			class interface enum new instanceof
+		-method level 
+			void return var
+		- oops level
+			this super extends implements assert
+	3.access modifiers ,modifers ,non -access modifiers
+		access modifers
+			- private <default> protected public
+	
+		modifiers
+			abstract static strictfp synchronized 
+		non- access modifers
+			volatile transient native final
+	4. exception handling
+		try catch finally throw throws
+	5. control statements
+		if else switch case default yield break continue for while do 
+	6. reserved but not used 
+		goto const
